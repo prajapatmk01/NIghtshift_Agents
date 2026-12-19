@@ -1,0 +1,14 @@
+node_modules/
+.omega/
+.home/
+coverage/
+.env
+runs/*
+!runs/.gitkeep
+!runs/*.log
+!runs/*.jsonl
+!runs/report-*.md
+runs/state.json
+runs/checkpoint.json
+runs/*.tmp
+runs/subagent-sessions.json*

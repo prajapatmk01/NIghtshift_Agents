@@ -1,0 +1,24 @@
+{
+  "name": "night-gate",
+  "version": "0.1.0",
+  "description": "Night Gate: an overnight Omega crew that hands every code change to Tirion and opens a PR only after the SonarQube gate passes",
+  "type": "module",
+  "private": true,
+  "license": "Apache-2.0",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/run.js start",
+    "resume": "node --env-file-if-exists=.env src/run.js resume",
+    "auto": "node --env-file-if-exists=.env src/run.js auto",
+    "schedule": "node --env-file-if-exists=.env src/run.js schedule",
+    "watch": "node --env-file-if-exists=.env src/run.js watch",
+    "status": "node --env-file-if-exists=.env src/run.js status",
+    "test": "node --test",
+    "coverage": "node -e \"require('node:fs').mkdirSync('coverage',{recursive:true})\" && node --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=coverage/lcov.info"
+  },
+  "engines": { "node": ">=22.18" },
+  "dependencies": {
+    "@future-agi/omega-core": "^1.5.0",
+    "@future-agi/omega-memory": "^1.5.0",
+    "@future-agi/omega-sdk": "^1.5.0"
+  }
+}

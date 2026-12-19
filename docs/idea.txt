@@ -1,0 +1,67 @@
+Night Shift idea
+Recorded 18 December 2026
+
+One public repo. One Omega night shift. Three desks that share a single pipeline: find a problem, hand the code change to Tirion, and open a pull request only after the SonarQube quality gate passes.
+
+Working name: Night Gate
+
+The chore
+A small sample app, created during the hackathon, gets an overnight crew. The crew clears one safe SonarQube issue, updates one outdated or vulnerable package, and if the resulting pull request goes red, Tirion gets one more attempt. The pull request stays unopened, or unmerged, until the quality gate is green. A morning report says what each desk did, where the process stopped and resumed, and the one decision still waiting on a person.
+
+Why this mix
+These three cards from the event site share one pipeline, so the 6-hour run and the 3-minute demo tell one story.
+
+1. Tech debt night crew
+   Scout reads open SonarQube issues and picks one safe fix. This is the piece Sonar scores.
+
+2. Dependency night watch
+   Supply checks npm outdated and npm audit and hands one bump to Tirion. The diff is easy to show.
+
+3. Pull request babysitter
+   Closer watches the checks. If the gate fails, Tirion gets one more attempt. A pull request is opened only after the gate passes.
+
+Left out of the submitted run
+Config drift, alert triage, and the overnight incident watcher need a cluster, an alert feed, or production logs. A flaky test counts only when the flake is real. Docs drift and issue triage can join this same crew after the 6-hour run already resumes cleanly and writes the morning report.
+
+The crew
+One Omega workflow, in this order:
+
+1. Scout. Read open SonarQube issues on the sample app. Pick one safe change.
+2. Supply. Check outdated and vulnerable packages. Pick one bump.
+3. Fixer. Hand each chosen change to tirion --prompt. Tirion is the only writer of code.
+4. Gate. Run tests and the SonarQube quality gate.
+5. Closer. On a red gate, give Tirion one more attempt. Open a pull request only when the gate is green.
+6. Scribe. Write the morning report.
+
+Crash behavior
+Save a checkpoint after every step, using Omega cookbook recipe 39. A killed process continues from the last saved step and does not repeat finished work. The overnight schedule follows recipe 41. Tirion is called as a worker the way recipe 52 supervises a CLI coding agent.
+
+Log and morning report
+Every step appends a timestamped line under runs/. The morning report covers:
+
+- what Scout fixed
+- which package Supply updated
+- whether Closer needed a second Tirion attempt
+- the time the process stopped and the step it resumed from
+- SonarQube quality gate: passed or failed
+- the one pull request, or the one failure, that needs a person in the morning
+
+The report should admit what went wrong. That report is also the entry for the best-morning-report bonus.
+
+Sample app
+A small app in sample-app/, created during the hackathon, with enough real code for the quality gate to mean something. Seed a few real Sonar issues and at least one outdated or vulnerable dependency. No employer code, data, or secrets.
+
+Rules this idea has to keep
+- Built with Tirion. Agents run on Omega.
+- Packages: @future-agi/omega-core, @future-agi/omega-sdk, @future-agi/omega-memory. Nothing from the @omega scope.
+- Public repo, open-source license, README, no secrets committed.
+- main passes the event SonarQube quality gate. The gate is left as the event set it.
+- One unattended run of at least 6 hours during the hackathon, with timestamps in runs/.
+- Demo of 3 minutes or less showing Tirion, the agents running, and the pull-the-plug test.
+- Code, agents, and the SonarQube project created between 17 December 2026, 12:01 AM IST and 23 December 2026, 11:59 PM IST.
+
+Build order
+1. Shared Tirion worker, Sonar gate, checkpoint log, and morning report.
+2. Scout, then Supply, then Closer.
+3. A real 6-hour run that resumes cleanly.
+4. Docs drift and issue triage only after that run exists.

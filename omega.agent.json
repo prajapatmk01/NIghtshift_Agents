@@ -1,0 +1,1 @@
+{"id":"night-gate","name":"Night Gate","instructions":"Run the Night Gate crew: clear one safe SonarQube issue, bump one package, and open a pull request only after the quality gate passes.","model":"echo"}
