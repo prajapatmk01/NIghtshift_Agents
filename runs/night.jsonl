@@ -164,3 +164,140 @@
 {"at":"2026-12-19T15:21:59.800Z","step":"scribe","message":"wrote report-2026-12-19T15-21-57-544Z.md"}
 {"at":"2026-12-19T15:21:59.802Z","step":"scribe","message":"finished"}
 {"at":"2026-12-19T15:21:59.805Z","step":"step","message":"final started"}
+{"at":"2026-12-19T15:37:24.587Z","step":"start","message":"new run 2026-12-19T15-37-24-544Z"}
+{"at":"2026-12-19T15:37:24.597Z","step":"step","message":"input started"}
+{"at":"2026-12-19T15:37:24.604Z","step":"step","message":"scout_scan started"}
+{"at":"2026-12-19T15:37:24.606Z","step":"scout_scan","message":"started"}
+{"at":"2026-12-19T15:37:25.450Z","step":"scout","message":"0 safe candidates among 3 open issues"}
+{"at":"2026-12-19T15:37:25.452Z","step":"scout_scan","message":"finished"}
+{"at":"2026-12-19T15:37:25.458Z","step":"step","message":"scout_agent started"}
+{"at":"2026-12-19T15:37:25.496Z","step":"step","message":"scout started"}
+{"at":"2026-12-19T15:37:25.497Z","step":"scout","message":"started"}
+{"at":"2026-12-19T15:37:25.498Z","step":"scout","message":"no safe issue to pick"}
+{"at":"2026-12-19T15:37:25.531Z","step":"scout","message":"finished"}
+{"at":"2026-12-19T15:37:25.534Z","step":"step","message":"supply started"}
+{"at":"2026-12-19T15:37:25.535Z","step":"supply","message":"started"}
+{"at":"2026-12-19T15:37:29.967Z","step":"supply","message":"picked lodash 4.17.15 -> 4.18.1 (npm audit: high vulnerability)"}
+{"at":"2026-12-19T15:37:29.969Z","step":"supply","message":"finished"}
+{"at":"2026-12-19T15:37:29.972Z","step":"step","message":"fixer started"}
+{"at":"2026-12-19T15:37:29.973Z","step":"fixer","message":"started"}
+{"at":"2026-12-19T15:37:30.134Z","step":"fixer","message":"handing the package change to Tirion"}
+{"at":"2026-12-19T15:37:45.290Z","step":"fixer","message":"Tirion finished; committed"}
+{"at":"2026-12-19T15:37:45.292Z","step":"fixer","message":"finished"}
+{"at":"2026-12-19T15:37:45.294Z","step":"step","message":"gate started"}
+{"at":"2026-12-19T15:37:45.295Z","step":"gate","message":"started"}
+{"at":"2026-12-19T15:37:45.784Z","step":"gate","message":"npm test passed"}
+{"at":"2026-12-19T15:37:49.737Z","step":"gate","message":"opened draft PR #4","data":{"url":"https://github.com/prajapatmk01/nightshift-target/pull/4"}}
+{"at":"2026-12-19T15:37:49.738Z","step":"gate","message":"waiting for SonarQube gate on PR #4"}
+{"at":"2026-12-19T15:38:10.648Z","step":"gate","message":"SonarQube gate: TIMEOUT"}
+{"at":"2026-12-19T15:38:10.650Z","step":"gate","message":"finished"}
+{"at":"2026-12-19T15:38:10.653Z","step":"step","message":"closer started"}
+{"at":"2026-12-19T15:38:10.654Z","step":"closer","message":"started"}
+{"at":"2026-12-19T15:38:10.657Z","step":"closer","message":"gate is red; giving Tirion one more attempt"}
+{"at":"2026-12-19T15:38:19.152Z","step":"closer","message":"second attempt changed nothing"}
+{"at":"2026-12-19T15:38:19.152Z","step":"closer","message":"PR #4 stays a draft: gate is red"}
+{"at":"2026-12-19T15:38:19.154Z","step":"closer","message":"finished"}
+{"at":"2026-12-19T15:38:19.156Z","step":"step","message":"scribe_facts started"}
+{"at":"2026-12-19T15:38:19.157Z","step":"scribe_facts","message":"started"}
+{"at":"2026-12-19T15:38:19.161Z","step":"scribe_facts","message":"finished"}
+{"at":"2026-12-19T15:38:19.163Z","step":"step","message":"scribe_agent started"}
+{"at":"2026-12-19T15:38:19.170Z","step":"step","message":"scribe started"}
+{"at":"2026-12-19T15:38:19.171Z","step":"scribe","message":"started"}
+{"at":"2026-12-19T15:38:19.172Z","step":"scribe","message":"fallback: no usable narrative, using the template report"}
+{"at":"2026-12-19T15:38:19.183Z","step":"scribe","message":"wrote report-2026-12-19T15-37-24-544Z.md"}
+{"at":"2026-12-19T15:38:19.185Z","step":"scribe","message":"finished"}
+{"at":"2026-12-19T15:38:19.187Z","step":"step","message":"final started"}
+{"at":"2026-12-19T15:43:15.225Z","step":"start","message":"new run 2026-12-19T15-43-15-193Z"}
+{"at":"2026-12-19T15:43:15.238Z","step":"step","message":"input started"}
+{"at":"2026-12-19T15:43:15.245Z","step":"step","message":"scout_scan started"}
+{"at":"2026-12-19T15:43:15.248Z","step":"scout_scan","message":"started"}
+{"at":"2026-12-19T15:43:16.076Z","step":"scout","message":"0 safe candidates among 3 open issues"}
+{"at":"2026-12-19T15:43:16.079Z","step":"scout_scan","message":"finished"}
+{"at":"2026-12-19T15:43:16.085Z","step":"step","message":"scout_agent started"}
+{"at":"2026-12-19T15:43:16.124Z","step":"step","message":"scout started"}
+{"at":"2026-12-19T15:43:16.126Z","step":"scout","message":"started"}
+{"at":"2026-12-19T15:43:16.126Z","step":"scout","message":"no safe issue to pick"}
+{"at":"2026-12-19T15:43:16.128Z","step":"scout","message":"finished"}
+{"at":"2026-12-19T15:43:16.131Z","step":"step","message":"supply started"}
+{"at":"2026-12-19T15:43:16.132Z","step":"supply","message":"started"}
+{"at":"2026-12-19T15:43:20.328Z","step":"supply","message":"picked lodash 4.17.15 -> 4.18.1 (npm audit: high vulnerability)"}
+{"at":"2026-12-19T15:43:20.330Z","step":"supply","message":"finished"}
+{"at":"2026-12-19T15:43:20.332Z","step":"step","message":"fixer started"}
+{"at":"2026-12-19T15:43:20.333Z","step":"fixer","message":"started"}
+{"at":"2026-12-19T15:43:20.524Z","step":"fixer","message":"handing the package change to Tirion"}
+{"at":"2026-12-19T15:43:29.746Z","step":"resume","message":"resuming from fixer; finished steps are not repeated"}
+{"at":"2026-12-19T15:43:29.758Z","step":"step","message":"fixer started"}
+{"at":"2026-12-19T15:43:29.762Z","step":"fixer","message":"started"}
+{"at":"2026-12-19T15:43:53.878Z","step":"resume","message":"resuming from fixer; finished steps are not repeated"}
+{"at":"2026-12-19T15:43:53.890Z","step":"step","message":"fixer started"}
+{"at":"2026-12-19T15:43:53.894Z","step":"fixer","message":"started"}
+{"at":"2026-12-19T15:43:54.069Z","step":"fixer","message":"handing the package change to Tirion"}
+{"at":"2026-12-19T15:44:08.457Z","step":"fixer","message":"Tirion finished; committed"}
+{"at":"2026-12-19T15:44:08.489Z","step":"fixer","message":"finished"}
+{"at":"2026-12-19T15:44:08.493Z","step":"step","message":"gate started"}
+{"at":"2026-12-19T15:44:08.496Z","step":"gate","message":"started"}
+{"at":"2026-12-19T15:44:08.967Z","step":"gate","message":"npm test passed"}
+{"at":"2026-12-19T15:44:13.047Z","step":"gate","message":"opened draft PR #5","data":{"url":"https://github.com/prajapatmk01/nightshift-target/pull/5"}}
+{"at":"2026-12-19T15:44:13.047Z","step":"gate","message":"waiting for SonarQube gate on PR #5"}
+{"at":"2026-12-19T15:44:54.878Z","step":"gate","message":"SonarQube gate: OK"}
+{"at":"2026-12-19T15:44:54.880Z","step":"gate","message":"finished"}
+{"at":"2026-12-19T15:44:54.883Z","step":"step","message":"closer started"}
+{"at":"2026-12-19T15:44:54.886Z","step":"closer","message":"started"}
+{"at":"2026-12-19T15:44:55.758Z","step":"closer","message":"PR #5 marked ready: gate is green"}
+{"at":"2026-12-19T15:44:55.761Z","step":"closer","message":"finished"}
+{"at":"2026-12-19T15:44:55.764Z","step":"step","message":"scribe_facts started"}
+{"at":"2026-12-19T15:44:55.765Z","step":"scribe_facts","message":"started"}
+{"at":"2026-12-19T15:44:55.769Z","step":"scribe_facts","message":"finished"}
+{"at":"2026-12-19T15:44:55.773Z","step":"step","message":"scribe_agent started"}
+{"at":"2026-12-19T15:44:55.810Z","step":"step","message":"scribe started"}
+{"at":"2026-12-19T15:44:55.812Z","step":"scribe","message":"started"}
+{"at":"2026-12-19T15:44:55.813Z","step":"scribe","message":"fallback: no usable narrative, using the template report"}
+{"at":"2026-12-19T15:44:55.823Z","step":"scribe","message":"wrote report-2026-12-19T15-43-15-193Z.md"}
+{"at":"2026-12-19T15:44:55.825Z","step":"scribe","message":"finished"}
+{"at":"2026-12-19T15:44:55.827Z","step":"step","message":"final started"}
+{"at":"2026-12-19T15:50:49.657Z","step":"start","message":"new run 2026-12-19T15-50-49-583Z"}
+{"at":"2026-12-19T15:50:49.667Z","step":"step","message":"input started"}
+{"at":"2026-12-19T15:50:49.674Z","step":"step","message":"scout_scan started"}
+{"at":"2026-12-19T15:50:49.678Z","step":"scout_scan","message":"started"}
+{"at":"2026-12-19T15:50:50.612Z","step":"scout","message":"0 safe candidates among 3 open issues"}
+{"at":"2026-12-19T15:50:50.615Z","step":"scout_scan","message":"finished"}
+{"at":"2026-12-19T15:50:50.619Z","step":"step","message":"scout_agent started"}
+{"at":"2026-12-19T15:50:50.658Z","step":"step","message":"scout started"}
+{"at":"2026-12-19T15:50:50.659Z","step":"scout","message":"started"}
+{"at":"2026-12-19T15:50:50.660Z","step":"scout","message":"no safe issue to pick"}
+{"at":"2026-12-19T15:50:50.661Z","step":"scout","message":"finished"}
+{"at":"2026-12-19T15:50:50.662Z","step":"step","message":"supply started"}
+{"at":"2026-12-19T15:50:50.663Z","step":"supply","message":"started"}
+{"at":"2026-12-19T15:50:54.653Z","step":"supply","message":"picked lodash 4.17.15 -> 4.18.1 (npm audit: high vulnerability)"}
+{"at":"2026-12-19T15:50:54.655Z","step":"supply","message":"finished"}
+{"at":"2026-12-19T15:50:54.658Z","step":"step","message":"fixer started"}
+{"at":"2026-12-19T15:50:54.659Z","step":"fixer","message":"started"}
+{"at":"2026-12-19T15:50:54.818Z","step":"fixer","message":"handing the package change to Tirion"}
+{"at":"2026-12-19T15:51:11.743Z","step":"fixer","message":"Tirion finished; committed"}
+{"at":"2026-12-19T15:51:11.745Z","step":"fixer","message":"finished"}
+{"at":"2026-12-19T15:51:11.747Z","step":"step","message":"gate started"}
+{"at":"2026-12-19T15:51:11.748Z","step":"gate","message":"started"}
+{"at":"2026-12-19T15:51:12.336Z","step":"gate","message":"npm test passed"}
+{"at":"2026-12-19T15:51:16.352Z","step":"gate","message":"opened draft PR #6","data":{"url":"https://github.com/prajapatmk01/nightshift-target/pull/6"}}
+{"at":"2026-12-19T15:51:16.353Z","step":"gate","message":"waiting for SonarQube gate on PR #6"}
+{"at":"2026-12-19T15:51:25.128Z","step":"resume","message":"resuming from gate; finished steps are not repeated"}
+{"at":"2026-12-19T15:51:25.141Z","step":"step","message":"gate started"}
+{"at":"2026-12-19T15:51:25.148Z","step":"gate","message":"started"}
+{"at":"2026-12-19T15:51:25.791Z","step":"gate","message":"npm test passed"}
+{"at":"2026-12-19T15:51:28.198Z","step":"gate","message":"waiting for SonarQube gate on PR #6"}
+{"at":"2026-12-19T15:52:09.773Z","step":"gate","message":"SonarQube gate: OK"}
+{"at":"2026-12-19T15:52:09.781Z","step":"gate","message":"finished"}
+{"at":"2026-12-19T15:52:09.789Z","step":"step","message":"closer started"}
+{"at":"2026-12-19T15:52:09.790Z","step":"closer","message":"started"}
+{"at":"2026-12-19T15:52:10.691Z","step":"closer","message":"PR #6 marked ready: gate is green"}
+{"at":"2026-12-19T15:52:10.695Z","step":"closer","message":"finished"}
+{"at":"2026-12-19T15:52:10.698Z","step":"step","message":"scribe_facts started"}
+{"at":"2026-12-19T15:52:10.700Z","step":"scribe_facts","message":"started"}
+{"at":"2026-12-19T15:52:10.709Z","step":"scribe_facts","message":"finished"}
+{"at":"2026-12-19T15:52:10.719Z","step":"step","message":"scribe_agent started"}
+{"at":"2026-12-19T15:52:10.786Z","step":"step","message":"scribe started"}
+{"at":"2026-12-19T15:52:10.790Z","step":"scribe","message":"started"}
+{"at":"2026-12-19T15:52:10.792Z","step":"scribe","message":"fallback: no usable narrative, using the template report"}
+{"at":"2026-12-19T15:52:10.816Z","step":"scribe","message":"wrote report-2026-12-19T15-50-49-583Z.md"}
+{"at":"2026-12-19T15:52:10.819Z","step":"scribe","message":"finished"}
+{"at":"2026-12-19T15:52:10.825Z","step":"step","message":"final started"}
