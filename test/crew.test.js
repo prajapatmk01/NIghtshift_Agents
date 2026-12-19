@@ -34,12 +34,13 @@ const ISSUES = [
 const OUTDATED = { lodash: { current: '4.17.15', latest: '4.17.21' } };
 
 function fakes({ tirionFailsOn, gateStatus = 'OK', model = crewModel() } = {}) {
-  const calls = { scout: 0, supply: 0, tirion: [], push: 0, ready: 0, draft: 0 };
+  const calls = { scout: 0, supply: 0, tirion: [], push: 0, ready: 0, draft: 0, sh: [] };
   let broke = false;
   const io = {
     model,
     sleep: async () => {},
     async sh(cmd, args) {
+      calls.sh.push(`${cmd} ${args[0]}`);
       if (cmd === 'npm' && args[0] === 'audit') return { code: 0, stdout: '{}', stderr: '' };
       if (cmd === 'npm' && args[0] === 'outdated') { calls.supply += 1; return { code: 1, stdout: JSON.stringify(OUTDATED), stderr: '' }; }
       if (cmd === 'git' && args[0] === 'diff') return { code: 1, stdout: '', stderr: '' }; // something is staged
@@ -86,6 +87,14 @@ test('a full night: green gate marks the PR ready and writes the report', async 
   assert.match(text, /marked ready/);
   assert.match(text, /without a restart/);
   assert.ok(readLog(config.runsDir).every((l) => /^\d{4}-\d{2}-\d{2}T/.test(l.at)), 'every log line is timestamped');
+});
+
+test('Supply audits a clean copy of the base branch, not whatever branch the last cycle left behind', async () => {
+  const { config } = setup();
+  const { io, calls } = fakes();
+  await execute('start', { config, io });
+  const before = calls.sh.slice(0, calls.sh.indexOf('npm audit'));
+  assert.deepEqual(before.slice(-3), ['git checkout', 'git pull', 'npm ci']);
 });
 
 test('a red gate gets one more Tirion attempt and the PR stays a draft', async () => {

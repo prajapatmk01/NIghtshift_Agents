@@ -119,6 +119,13 @@ export function createDesks({ config, io, log, state }) {
     },
 
     async supply() {
+      // The crew leaves the target on its last nightshift branch, with node_modules from that branch. Audit a clean base instead,
+      // or a later cycle would see the earlier cycle's bump (or a node_modules that disagrees with the lockfile).
+      await git('checkout', config.baseBranch);
+      const pulled = await git('pull', '--ff-only', 'origin', config.baseBranch);
+      if (pulled.code !== 0) log('supply', `could not fast-forward ${config.baseBranch}; auditing the local copy`);
+      const installed = await io.sh('npm', ['ci'], { cwd });
+      if (installed.code !== 0) log('supply', `npm ci failed: ${tail(installed.stderr, 300)}`);
       const found = await collectSupply(io.sh, cwd);
       const pkg = pickPackage(found);
       log('supply', pkg ? `picked ${pkg.name} ${pkg.current ?? '?'} -> ${pkg.target} (${pkg.reason})` : 'no package to update');
