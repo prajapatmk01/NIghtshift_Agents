@@ -18,8 +18,10 @@ export function pickPackage({ audit = {}, outdated = {} }) {
     .sort((a, b) => a.name.localeCompare(b.name));
   if (vulnerable.length > 0) {
     const v = vulnerable[0];
-    const target = typeof v.fixAvailable === 'object' ? v.fixAvailable.version : undefined;
-    return { name: v.name, current: outdated[v.name]?.current, target: target ?? outdated[v.name]?.latest ?? 'latest', reason: `npm audit: ${v.severity} vulnerability` };
+    const fixVersion = typeof v.fixAvailable === 'object' ? v.fixAvailable.version : undefined;
+    const target = fixVersion ?? outdated[v.name]?.latest;
+    // Without a concrete version Tirion would be told to install "latest", which is not a safe unattended step: skip the pick.
+    if (target) return { name: v.name, current: outdated[v.name]?.current, target, reason: `npm audit: ${v.severity} vulnerability` };
   }
   const behind = Object.entries(outdated)
     .filter(([, o]) => o.current && o.latest && o.current !== o.latest)

@@ -37,6 +37,12 @@ test('pickPackage prefers a fixable vulnerability, then the smallest outdated ju
   assert.equal(pickPackage({ outdated: { a: { current: '1.0.0', latest: '1.0.0' } } }), undefined);
 });
 
+test('pickPackage never hands out an unpinned "latest"', () => {
+  const audit = { vulnerabilities: { lodash: { name: 'lodash', severity: 'high', isDirect: true, fixAvailable: true } } };
+  assert.equal(pickPackage({ audit, outdated: {} }), undefined);
+  assert.equal(pickPackage({ audit, outdated: { lodash: { current: '4.17.15', latest: '4.18.1' } } }).target, '4.18.1');
+});
+
 test('parseFinalText reads result-json and tolerates noise', () => {
   assert.equal(parseFinalText('log line\n{"final_text":"ok","outcome":{"status":"completed"}}'), 'ok');
   assert.equal(parseFinalText('not json'), undefined);
