@@ -63,6 +63,8 @@ export function createSonarClient({ host, token, projectKey, fetchImpl = fetch }
       if (res.status === 404) return { status: 'PENDING', failed: [] };
       if (!res.ok) throw new Error(`SonarQube ${res.status} for quality gate`);
       const { projectStatus } = await res.json();
+      // Before the PR analysis exists SonarQube can answer 200 with status NONE: that still means "not analysed yet".
+      if (projectStatus.status === 'NONE') return { status: 'PENDING', failed: [] };
       const failed = (projectStatus.conditions ?? []).filter((c) => c.status === 'ERROR').map((c) => c.metricKey);
       return { status: projectStatus.status, failed };
     }

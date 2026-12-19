@@ -143,7 +143,7 @@ export function createDesks({ config, io, log, state }) {
       ]) {
         if (!prompt) continue;
         log('fixer', `handing the ${kind} change to Tirion`);
-        const run = await io.tirion.run({ prompt, cwd, label });
+        const run = await io.tirion.run({ prompt, cwd, label, network: kind === 'package' });
         const committed = run.ok && (await commitAll(kind === 'issue' ? `Fix ${scout.issue.rule}: ${scout.issue.message}` : `Update ${supply.pkg.name} to ${supply.pkg.target}`));
         log('fixer', `Tirion ${run.ok ? 'finished' : `failed (${run.status})`}; ${committed ? 'committed' : 'no change committed'}`);
         changes.push({ kind, tirionOk: run.ok, committed, summary: run.summary });

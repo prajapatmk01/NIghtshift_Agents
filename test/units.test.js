@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { pickSafeIssue, effortMinutes, createSonarClient } from '../src/sonar.js';
 import { pickPackage } from '../src/supply.js';
-import { parseFinalText } from '../src/tirion.js';
+import { parseFinalText, failureNote } from '../src/tirion.js';
 import { buildReport } from '../src/report.js';
 import { issuePrompt, branchFor } from '../src/desks.js';
 import { missingSettings, loadConfig } from '../src/config.js';
@@ -51,6 +51,16 @@ test('the Sonar client maps issues and treats a missing PR analysis as pending',
   const sonar = createSonarClient({ host: 'https://s.test', token: 't', projectKey: 'p', fetchImpl });
   assert.equal((await sonar.openIssues())[0].key, 'k');
   assert.deepEqual(await sonar.pullRequestGate(3), { status: 'PENDING', failed: [] });
+  const none = createSonarClient({ host: 'https://s.test', token: 't', projectKey: 'p', fetchImpl: async () => ({ ok: true, status: 200, json: async () => ({ projectStatus: { status: 'NONE', conditions: [] } }) }) });
+  assert.deepEqual(await none.pullRequestGate(3), { status: 'PENDING', failed: [] }, 'status NONE means not analysed yet');
+  const red = createSonarClient({ host: 'https://s.test', token: 't', projectKey: 'p', fetchImpl: async () => ({ ok: true, status: 200, json: async () => ({ projectStatus: { status: 'ERROR', conditions: [{ status: 'ERROR', metricKey: 'new_coverage' }, { status: 'OK', metricKey: 'x' }] } }) }) });
+  assert.deepEqual(await red.pullRequestGate(3), { status: 'ERROR', failed: ['new_coverage'] });
+});
+
+test('failureNote keeps the stderr tail when Tirion gave no final text', () => {
+  assert.equal(failureNote({ error: 'boom' }, undefined), 'boom');
+  assert.equal(failureNote({}, { summary: 'exited 1', stderr: 'bad flag\n' }), 'exited 1 | stderr: bad flag');
+  assert.equal(failureNote({}, { summary: 's', stderr: '', stdout: 'out' }), 's | stdout: out');
 });
 
 test('buildReport is honest about failures and names the one decision for a person', () => {

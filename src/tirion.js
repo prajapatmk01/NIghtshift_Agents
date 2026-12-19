@@ -18,14 +18,14 @@ export function createTirionWorker({ bin, runsDir, timeoutMs }) {
     store: new FileSubagentSessionStore(path.join(runsDir, 'subagent-sessions.json'))
   });
   return {
-    /** Run one Tirion turn in `cwd`. Resolves with { ok, status, exitCode, summary, finalText }. */
-    async run({ prompt, cwd, label }) {
+    /** Run one Tirion turn in `cwd`. `network` lets it reach the npm registry (only the package step needs that). */
+    async run({ prompt, cwd, label, network = false }) {
       const profile = createShellSubagentProfile({
         id: `tirion-${label}`,
         name: 'Tirion',
         runtime: 'code-agent',
         command: bin,
-        args: ['--prompt', prompt, '--cd', cwd, '--format', 'result-json', '--prompt-permission-mode', 'fail-on-ask', '--quiet'],
+        args: ['--prompt', prompt, '--cd', cwd, '--format', 'result-json', '--prompt-permission-mode', 'fail-on-ask', '--quiet', ...(network ? ['--allow-network'] : [])],
         timeoutMs
       });
       const sandbox = new LocalSandbox({ mode: 'local', root: cwd, inheritEnv: true });
@@ -36,12 +36,20 @@ export function createTirionWorker({ bin, runsDir, timeoutMs }) {
         ok: done.status === 'succeeded' && result?.exitCode === 0,
         status: done.status,
         exitCode: result?.exitCode ?? -1,
-        summary: parseFinalText(result?.stdout) ?? result?.summary ?? done.error ?? '',
+        summary: parseFinalText(result?.stdout) ?? failureNote(done, result),
         sessionId: done.id
       };
     },
     dispose: () => supervisor.dispose()
   };
+}
+
+/** What to keep when Tirion gave no final text: its own summary or error, plus the tail of stderr so a failure is never opaque. */
+export function failureNote(done, result) {
+  const base = result?.summary ?? done?.error ?? '';
+  const stderr = String(result?.stderr ?? '').trim().slice(-600);
+  const stdout = String(result?.stdout ?? '').trim().slice(-300);
+  return [base, stderr && `stderr: ${stderr}`, !stderr && stdout && `stdout: ${stdout}`].filter(Boolean).join(' | ');
 }
 
 /** `--format result-json` prints one JSON object with `final_text` and `outcome.status`. */
