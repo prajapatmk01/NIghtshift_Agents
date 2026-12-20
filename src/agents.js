@@ -81,10 +81,11 @@ export function candidatesPrompt(candidates) {
 /** Read the Scout's JSON answer. Returns { key, why } or undefined when the answer is unusable. */
 export function parseScoutAnswer(answer) {
   if (typeof answer !== 'string' || answer.includes(NO_ANSWER)) return undefined;
-  const match = /\{[\s\S]*\}/.exec(answer);
-  if (!match) return undefined;
+  const start = answer.indexOf('{');
+  const end = answer.lastIndexOf('}');
+  if (start === -1 || end < start) return undefined;
   try {
-    const parsed = JSON.parse(match[0]);
+    const parsed = JSON.parse(answer.slice(start, end + 1));
     if (typeof parsed.key !== 'string' || parsed.key.length === 0) return undefined;
     return { key: parsed.key, why: oneLine(parsed.why ?? '').slice(0, 300) };
   } catch {
