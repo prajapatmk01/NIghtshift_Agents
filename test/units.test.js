@@ -37,6 +37,13 @@ test('pickPackage prefers a fixable vulnerability, then the smallest outdated ju
   assert.equal(pickPackage({ outdated: { a: { current: '1.0.0', latest: '1.0.0' } } }), undefined);
 });
 
+test('pickPackage skips a bump that was already attempted and moves to the next', () => {
+  const audit = { vulnerabilities: { a: { name: 'a', severity: 'high', fixAvailable: { version: '2.0.0' } }, b: { name: 'b', severity: 'low', fixAvailable: { version: '3.0.0' } } } };
+  assert.equal(pickPackage({ audit, outdated: {} }).name, 'a');
+  assert.equal(pickPackage({ audit, outdated: {} }, ['pkg:a@2.0.0']).name, 'b');
+  assert.equal(pickPackage({ audit, outdated: {} }, ['pkg:a@2.0.0', 'pkg:b@3.0.0']), undefined);
+});
+
 test('pickPackage never hands out an unpinned "latest"', () => {
   const audit = { vulnerabilities: { lodash: { name: 'lodash', severity: 'high', isDirect: true, fixAvailable: true } } };
   assert.equal(pickPackage({ audit, outdated: {} }), undefined);

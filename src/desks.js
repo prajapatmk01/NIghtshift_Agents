@@ -1,6 +1,6 @@
 import { rankSafeIssues } from './sonar.js';
 import { candidatesPrompt, parseScoutAnswer } from './agents.js';
-import { collectSupply, pickPackage } from './supply.js';
+import { collectSupply, pickPackage, pkgKey } from './supply.js';
 
 export const branchFor = (runId) => `nightshift/${String(runId).replace(/[^\w.-]/g, '-')}`;
 
@@ -127,7 +127,7 @@ export function createDesks({ config, io, log, state }) {
       const installed = await io.sh('npm', ['ci'], { cwd });
       if (installed.code !== 0) log('supply', `npm ci failed: ${tail(installed.stderr, 300)}`);
       const found = await collectSupply(io.sh, cwd);
-      const pkg = pickPackage(found);
+      const pkg = pickPackage(found, state.load().attempted ?? []);
       log('supply', pkg ? `picked ${pkg.name} ${pkg.current ?? '?'} -> ${pkg.target} (${pkg.reason})` : 'no package to update');
       return { pkg: pkg ?? null };
     },
@@ -143,6 +143,7 @@ export function createDesks({ config, io, log, state }) {
       await git('checkout', config.baseBranch);
       await git('checkout', '-B', branch);
       if (scout?.issue) state.addAttempted(scout.issue.key);
+      if (supply?.pkg) state.addAttempted(pkgKey(supply.pkg));
       const changes = [];
       for (const [kind, prompt, label] of [
         ['issue', scout?.issue && issuePrompt(scout.issue), 'issue'],
