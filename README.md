@@ -125,8 +125,10 @@ Checked against real Tirion, GitHub and SonarQube Cloud on 19-20 December 2026 (
 - an 18-minute `watch` window with two cycles;
 - this repository's own SonarQube finding (S8786) was fixed by headless Tirion and the gate is green.
 
-Not verified live yet: the model-driven Scout and Scribe with a real model (the fallbacks are verified), and the full
-6-hour unattended run.
+- the model-driven Scout and Scribe on a real model (`xai:grok-4`), and with a deliberately wrong key, where both fell
+  back and the workflow still succeeded (`node --env-file=.env scripts/agents-check.mjs [--bad-key]`).
+
+Not verified live yet: a full crew cycle with the real model in the loop, and the full 6-hour unattended run.
 
 Other AI tools used while building: Tirion is the main tool; the commit history shows the rest.
 
