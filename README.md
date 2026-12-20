@@ -55,6 +55,16 @@ You need: a SonarQube Cloud token, a GitHub token that can open pull requests on
 `gemini:gemini-2.5-flash` with that vendor's API key. The target repo must run the SonarQube scan
 on pull requests (its workflow does).
 
+Unattended Tirion runs with `--prompt-permission-mode fail-on-ask`, so anything it would have to ask about fails. The package
+step needs `npm install` and `npm test`, which the crew allows for that step only with `--allow-network`, plus three narrow
+rules in Tirion's Local settings for the target workspace
+(`$TIRION_HOME/workspaces/<target-workspace>/config/local-settings.toml`):
+
+```toml
+[permissions]
+allow = ["NetCommand(npm test *)", "NetCommand(npm install *)", "NetCommand(git status *)"]
+```
+
 ## Run
 
 ```
@@ -78,7 +88,8 @@ The schedule file is rewritten as nights succeed, so commit it only deliberately
 
 `npm run watch` runs one crew cycle per interval until the window ends. It resumes an unfinished cycle first, skips issues
 already attempted, writes a heartbeat line to `runs/night.log` between cycles, and keeps its window in `runs/watch.json`, so a
-restarted watcher continues the same window. At the end it writes `runs/watch-summary.md`.
+restarted watcher continues the same window. At the end it writes `runs/watch-summary.md`. An idle cycle (nothing left to fix)
+does not end the window; add `--stop-when-idle` to stop at the first one.
 
 ## Test
 
@@ -97,13 +108,27 @@ and Supply are not repeated.
   a Tirion call can repeat that one call.
 - The SonarQube PR analysis can arrive late. The gate poll then times out, the PR stays draft and the report says so.
 - The model agents are advisory. Without a model, or with a bad key, the crew runs on its deterministic fallbacks.
-- The target must have safe issues left; when none remain the crew stops early and says so.
+- The target must have safe issues left. With nothing to fix, a cycle does nothing and `watch` stays alive, writing
+  heartbeats until the window ends (`--stop-when-idle` makes it stop at the first idle cycle instead).
+- Supply and Scout remember what they have attempted (`pkg:<name>@<version>` and the issue key), so an unmerged pull
+  request is not opened a second time. Reset `runs/` to forget them.
 
-## What is not verified yet
+## Verified live, and what is not
 
-- A real Tirion call from inside the crew, a live SonarQube gate read, and a real overnight run have not been done.
-  Everything so far is tested with fakes and scripted models.
-- Other AI tools used while building: Tirion is the main tool; the commit history shows the rest.
+Checked against real Tirion, GitHub and SonarQube Cloud on 19-20 December 2026 (the logs are in `runs/`):
+
+- a full cycle: Scout picks, Tirion commits, a draft PR opens, SonarQube analyses the PR, the gate is read, and the PR is
+  marked ready only when the gate is green;
+- the red-gate path (the gate timed out): one more Tirion attempt, the PR stays a draft, the report says so;
+- pull the plug, twice (`scripts/pull-the-plug.ps1 -At fixer` and `-At gate`): the resumed run did not repeat finished
+  desks and opened no duplicate PR;
+- an 18-minute `watch` window with two cycles;
+- this repository's own SonarQube finding (S8786) was fixed by headless Tirion and the gate is green.
+
+Not verified live yet: the model-driven Scout and Scribe with a real model (the fallbacks are verified), and the full
+6-hour unattended run.
+
+Other AI tools used while building: Tirion is the main tool; the commit history shows the rest.
 
 ## License
 
