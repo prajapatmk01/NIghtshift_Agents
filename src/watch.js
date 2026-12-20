@@ -14,7 +14,7 @@ const realSleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
  */
 export async function watch({
   config, execute, log, hours = 6, intervalMin = 40, heartbeatMin = 5,
-  now = () => new Date(), sleep = realSleep, maxCycles = Infinity
+  now = () => new Date(), sleep = realSleep, maxCycles = Infinity, stopWhenIdle = false
 }) {
   const file = path.join(config.runsDir, 'watch.json');
   const state = createStateStore(config.runsDir);
@@ -57,8 +57,11 @@ export async function watch({
   while (win.cycles.length < maxCycles && now().getTime() < deadline) {
     const cycle = await runCycle();
     if (cycle.nothingToDo && cycle.status === 'succeeded') {
-      stopReason = 'nothing left to fix';
-      break;
+      if (stopWhenIdle) {
+        stopReason = 'nothing left to fix';
+        break;
+      }
+      log('watch', 'nothing left to fix this cycle; staying alive until the window ends in case new work appears');
     }
     const nextAt = Math.min(now().getTime() + win.intervalMin * MINUTE, deadline);
     while (now().getTime() < nextAt) {

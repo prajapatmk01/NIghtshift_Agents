@@ -301,3 +301,96 @@
 {"at":"2026-12-19T15:52:10.816Z","step":"scribe","message":"wrote report-2026-12-19T15-50-49-583Z.md"}
 {"at":"2026-12-19T15:52:10.819Z","step":"scribe","message":"finished"}
 {"at":"2026-12-19T15:52:10.825Z","step":"step","message":"final started"}
+{"at":"2026-12-20T05:05:23.596Z","step":"watch","message":"window of 0.3h started, one cycle every 10 min"}
+{"at":"2026-12-20T05:05:23.597Z","step":"watch","message":"cycle 1 started"}
+{"at":"2026-12-20T05:05:23.672Z","step":"start","message":"new run 2026-12-20T05-05-23-633Z"}
+{"at":"2026-12-20T05:05:23.681Z","step":"step","message":"input started"}
+{"at":"2026-12-20T05:05:23.688Z","step":"step","message":"scout_scan started"}
+{"at":"2026-12-20T05:05:23.691Z","step":"scout_scan","message":"started"}
+{"at":"2026-12-20T05:05:24.666Z","step":"scout","message":"6 safe candidates among 8 open issues"}
+{"at":"2026-12-20T05:05:24.672Z","step":"scout_scan","message":"finished"}
+{"at":"2026-12-20T05:05:24.685Z","step":"step","message":"scout_agent started"}
+{"at":"2026-12-20T05:05:24.793Z","step":"step","message":"scout started"}
+{"at":"2026-12-20T05:05:24.796Z","step":"scout","message":"started"}
+{"at":"2026-12-20T05:05:24.799Z","step":"scout","message":"fallback: the agent gave no usable answer; using the best-ranked candidate javascript:S7773"}
+{"at":"2026-12-20T05:05:24.802Z","step":"scout","message":"finished"}
+{"at":"2026-12-20T05:05:24.806Z","step":"step","message":"supply started"}
+{"at":"2026-12-20T05:05:24.809Z","step":"supply","message":"started"}
+{"at":"2026-12-20T05:05:30.698Z","step":"supply","message":"picked minimist 1.2.0 -> 1.2.8 (npm audit: critical vulnerability)"}
+{"at":"2026-12-20T05:05:30.700Z","step":"supply","message":"finished"}
+{"at":"2026-12-20T05:05:30.702Z","step":"step","message":"fixer started"}
+{"at":"2026-12-20T05:05:30.703Z","step":"fixer","message":"started"}
+{"at":"2026-12-20T05:05:31.270Z","step":"fixer","message":"handing the issue change to Tirion"}
+{"at":"2026-12-20T05:05:45.038Z","step":"fixer","message":"Tirion finished; committed"}
+{"at":"2026-12-20T05:05:45.039Z","step":"fixer","message":"handing the package change to Tirion"}
+{"at":"2026-12-20T05:06:07.711Z","step":"fixer","message":"Tirion finished; committed"}
+{"at":"2026-12-20T05:06:07.714Z","step":"fixer","message":"finished"}
+{"at":"2026-12-20T05:06:07.716Z","step":"step","message":"gate started"}
+{"at":"2026-12-20T05:06:07.717Z","step":"gate","message":"started"}
+{"at":"2026-12-20T05:06:08.294Z","step":"gate","message":"npm test passed"}
+{"at":"2026-12-20T05:06:12.612Z","step":"gate","message":"opened draft PR #7","data":{"url":"https://github.com/prajapatmk01/nightshift-target/pull/7"}}
+{"at":"2026-12-20T05:06:12.613Z","step":"gate","message":"waiting for SonarQube gate on PR #7"}
+{"at":"2026-12-20T05:06:54.818Z","step":"gate","message":"SonarQube gate: OK"}
+{"at":"2026-12-20T05:06:54.824Z","step":"gate","message":"finished"}
+{"at":"2026-12-20T05:06:54.827Z","step":"step","message":"closer started"}
+{"at":"2026-12-20T05:06:54.830Z","step":"closer","message":"started"}
+{"at":"2026-12-20T05:06:55.614Z","step":"closer","message":"PR #7 marked ready: gate is green"}
+{"at":"2026-12-20T05:06:55.617Z","step":"closer","message":"finished"}
+{"at":"2026-12-20T05:06:55.623Z","step":"step","message":"scribe_facts started"}
+{"at":"2026-12-20T05:06:55.625Z","step":"scribe_facts","message":"started"}
+{"at":"2026-12-20T05:06:55.627Z","step":"scribe_facts","message":"finished"}
+{"at":"2026-12-20T05:06:55.631Z","step":"step","message":"scribe_agent started"}
+{"at":"2026-12-20T05:06:55.638Z","step":"step","message":"scribe started"}
+{"at":"2026-12-20T05:06:55.639Z","step":"scribe","message":"started"}
+{"at":"2026-12-20T05:06:55.640Z","step":"scribe","message":"fallback: no usable narrative, using the template report"}
+{"at":"2026-12-20T05:06:55.649Z","step":"scribe","message":"wrote report-2026-12-20T05-05-23-633Z.md"}
+{"at":"2026-12-20T05:06:55.651Z","step":"scribe","message":"finished"}
+{"at":"2026-12-20T05:06:55.657Z","step":"step","message":"final started"}
+{"at":"2026-12-20T05:06:55.667Z","step":"watch","message":"cycle 1 ended: succeeded, PR #7 ready"}
+{"at":"2026-12-20T05:11:55.680Z","step":"watch","message":"alive; next cycle at 2026-12-20T05:16:55.668Z"}
+{"at":"2026-12-20T05:16:55.688Z","step":"watch","message":"cycle 2 started"}
+{"at":"2026-12-20T05:16:55.840Z","step":"start","message":"new run 2026-12-20T05-16-55-817Z"}
+{"at":"2026-12-20T05:16:55.850Z","step":"step","message":"input started"}
+{"at":"2026-12-20T05:16:55.853Z","step":"step","message":"scout_scan started"}
+{"at":"2026-12-20T05:16:55.855Z","step":"scout_scan","message":"started"}
+{"at":"2026-12-20T05:16:56.328Z","step":"scout","message":"5 safe candidates among 8 open issues"}
+{"at":"2026-12-20T05:16:56.331Z","step":"scout_scan","message":"finished"}
+{"at":"2026-12-20T05:16:56.338Z","step":"step","message":"scout_agent started"}
+{"at":"2026-12-20T05:16:56.348Z","step":"step","message":"scout started"}
+{"at":"2026-12-20T05:16:56.350Z","step":"scout","message":"started"}
+{"at":"2026-12-20T05:16:56.350Z","step":"scout","message":"fallback: the agent gave no usable answer; using the best-ranked candidate javascript:S7773"}
+{"at":"2026-12-20T05:16:56.352Z","step":"scout","message":"finished"}
+{"at":"2026-12-20T05:16:56.354Z","step":"step","message":"supply started"}
+{"at":"2026-12-20T05:16:56.355Z","step":"supply","message":"started"}
+{"at":"2026-12-20T05:17:01.687Z","step":"supply","message":"picked semver 7.0.0 -> 7.8.6 (npm audit: high vulnerability)"}
+{"at":"2026-12-20T05:17:01.689Z","step":"supply","message":"finished"}
+{"at":"2026-12-20T05:17:01.692Z","step":"step","message":"fixer started"}
+{"at":"2026-12-20T05:17:01.693Z","step":"fixer","message":"started"}
+{"at":"2026-12-20T05:17:02.016Z","step":"fixer","message":"handing the issue change to Tirion"}
+{"at":"2026-12-20T05:17:14.395Z","step":"fixer","message":"Tirion finished; committed"}
+{"at":"2026-12-20T05:17:14.396Z","step":"fixer","message":"handing the package change to Tirion"}
+{"at":"2026-12-20T05:17:30.577Z","step":"fixer","message":"Tirion finished; committed"}
+{"at":"2026-12-20T05:17:30.579Z","step":"fixer","message":"finished"}
+{"at":"2026-12-20T05:17:30.581Z","step":"step","message":"gate started"}
+{"at":"2026-12-20T05:17:30.582Z","step":"gate","message":"started"}
+{"at":"2026-12-20T05:17:31.174Z","step":"gate","message":"npm test passed"}
+{"at":"2026-12-20T05:17:35.311Z","step":"gate","message":"opened draft PR #8","data":{"url":"https://github.com/prajapatmk01/nightshift-target/pull/8"}}
+{"at":"2026-12-20T05:17:35.311Z","step":"gate","message":"waiting for SonarQube gate on PR #8"}
+{"at":"2026-12-20T05:18:37.746Z","step":"gate","message":"SonarQube gate: OK"}
+{"at":"2026-12-20T05:18:37.749Z","step":"gate","message":"finished"}
+{"at":"2026-12-20T05:18:37.751Z","step":"step","message":"closer started"}
+{"at":"2026-12-20T05:18:37.753Z","step":"closer","message":"started"}
+{"at":"2026-12-20T05:18:38.579Z","step":"closer","message":"PR #8 marked ready: gate is green"}
+{"at":"2026-12-20T05:18:38.581Z","step":"closer","message":"finished"}
+{"at":"2026-12-20T05:18:38.584Z","step":"step","message":"scribe_facts started"}
+{"at":"2026-12-20T05:18:38.585Z","step":"scribe_facts","message":"started"}
+{"at":"2026-12-20T05:18:38.590Z","step":"scribe_facts","message":"finished"}
+{"at":"2026-12-20T05:18:38.594Z","step":"step","message":"scribe_agent started"}
+{"at":"2026-12-20T05:18:38.599Z","step":"step","message":"scribe started"}
+{"at":"2026-12-20T05:18:38.602Z","step":"scribe","message":"started"}
+{"at":"2026-12-20T05:18:38.602Z","step":"scribe","message":"fallback: no usable narrative, using the template report"}
+{"at":"2026-12-20T05:18:38.614Z","step":"scribe","message":"wrote report-2026-12-20T05-16-55-817Z.md"}
+{"at":"2026-12-20T05:18:38.616Z","step":"scribe","message":"finished"}
+{"at":"2026-12-20T05:18:38.618Z","step":"step","message":"final started"}
+{"at":"2026-12-20T05:18:38.624Z","step":"watch","message":"cycle 2 ended: succeeded, PR #8 ready"}
+{"at":"2026-12-20T05:23:23.606Z","step":"watch","message":"finished: window ended; 2 cycles; summary in watch-summary.md"}

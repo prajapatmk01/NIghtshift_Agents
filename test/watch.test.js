@@ -48,12 +48,22 @@ test('runs one cycle per interval across the window and writes heartbeats betwee
   assert.ok(fs.existsSync(path.join(t.config.runsDir, 'watch-summary.md')));
 });
 
-test('stops early when a cycle finds nothing left to fix', async () => {
+test('stops early when a cycle finds nothing left to fix, only if asked to', async () => {
   const t = setup();
   const { execute, calls } = cycleExecute(t.config, { results: (n) => (n === 1 ? { scout: { issue: { key: 'X' } } } : { scout: { issue: null }, supply: { pkg: null } }) });
-  const win = await watch({ config: t.config, execute, log: t.log, hours: 6, intervalMin: 40, now: t.now, sleep: t.sleep });
+  const win = await watch({ config: t.config, execute, log: t.log, hours: 6, intervalMin: 40, now: t.now, sleep: t.sleep, stopWhenIdle: true });
   assert.equal(calls.length, 2);
   assert.equal(win.stopReason, 'nothing left to fix');
+});
+
+test('by default an idle cycle does not end the window: the run lasts the whole time', async () => {
+  const t = setup();
+  const { execute, calls } = cycleExecute(t.config, { results: (n) => (n === 1 ? { scout: { issue: { key: 'X' } } } : { scout: { issue: null }, supply: { pkg: null } }) });
+  const win = await watch({ config: t.config, execute, log: t.log, hours: 2, intervalMin: 40, now: t.now, sleep: t.sleep });
+  assert.equal(calls.length, 3);
+  assert.equal(win.stopReason, 'window ended');
+  assert.ok(new Date(win.finishedAt) - new Date(win.startedAt) >= 2 * 60 * 60 * 1000, 'the window ran its full length');
+  assert.match(t.logs.join('\n'), /staying alive until the window ends/);
 });
 
 test('a failed or throwing cycle is logged and the next interval tries again', async () => {

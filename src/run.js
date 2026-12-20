@@ -87,7 +87,7 @@ async function main(argv) {
     }
     if (mode === 'watch') {
       const flag = (name, fallback) => Number(argv[argv.indexOf(name) + 1] || fallback);
-      const win = await watch({ config, log: createLogger(config.runsDir), execute: (m) => execute(m, { config, io }), hours: flag('--hours', 6), intervalMin: flag('--interval', 40) });
+      const win = await watch({ config, log: createLogger(config.runsDir), execute: (m) => execute(m, { config, io }), hours: flag('--hours', 6), intervalMin: flag('--interval', 40), stopWhenIdle: argv.includes('--stop-when-idle') });
       console.log(`watch finished: ${win.stopReason}; ${win.cycles.length} cycles`);
       return 0;
     }
