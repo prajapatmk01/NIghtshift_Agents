@@ -8,6 +8,19 @@ quality gate passes. A morning report says what happened, honestly.
 Built for the WeMakeDevs **Night Shift** hackathon. The agents run on
 [Omega](https://github.com/future-agi/omega) (`@future-agi/omega-core`, `-sdk`, `-memory`).
 
+## Agents & Tools
+
+- **Scout & Scribe**: Two model-driven Omega agents using `xai:grok-4` that pick issues and write reports.
+- **Tirion**: The only tool allowed to write code.
+- **SonarQube**: Used for PR analysis and quality gate decisions.
+
+Run the system with:
+```bash
+npm run watch -- --hours 6.5 --interval 40
+```
+
+Other AI tools used: **Omega** + Grok model.
+
 ## The crew
 
 One Omega workflow with a checkpoint after every step. Two desks are model-driven Omega agents; the rest are
