@@ -8,7 +8,11 @@ runs/*
 !runs/*.log
 !runs/*.jsonl
 !runs/report-*.md
+!runs/watch-summary.md
+!runs/watch.json
 runs/state.json
 runs/checkpoint.json
 runs/*.tmp
 runs/subagent-sessions.json*
+demo/
+ui/

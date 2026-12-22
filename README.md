@@ -128,7 +128,7 @@ Checked against real Tirion, GitHub and SonarQube Cloud on 19-20 December 2026 (
 - the model-driven Scout and Scribe on a real model (`xai:grok-4`), and with a deliberately wrong key, where both fell
   back and the workflow still succeeded (`node --env-file=.env scripts/agents-check.mjs [--bad-key]`).
 
-Not verified live yet: a full crew cycle with the real model in the loop, and the full 6-hour unattended run.
+Verified live: full 6.5-hour unattended run (7 cycles) with Scout and Scribe on xai:grok-4, multiple real-model cycles, and the pull-the-plug recovery test.
 
 Other AI tools used while building: Tirion is the main tool; the commit history shows the rest.
 
