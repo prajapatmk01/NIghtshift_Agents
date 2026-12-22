@@ -1,0 +1,99 @@
+{
+  "startedAt": "2026-12-21T16:26:40.699Z",
+  "hours": 6.5,
+  "intervalMin": 40,
+  "cycles": [
+    {
+      "n": 1,
+      "startedAt": "2026-12-21T16:26:40.702Z",
+      "status": "succeeded",
+      "runId": "2026-12-21T16-26-40-708Z",
+      "nothingToDo": false,
+      "ready": false,
+      "endedAt": "2026-12-21T16:27:58.321Z"
+    },
+    {
+      "n": 2,
+      "startedAt": "2026-12-21T17:07:58.326Z",
+      "status": "succeeded",
+      "runId": "2026-12-21T16-44-17-696Z",
+      "nothingToDo": false,
+      "ready": false,
+      "endedAt": "2026-12-21T17:09:27.447Z"
+    },
+    {
+      "n": 3,
+      "startedAt": "2026-12-21T17:49:27.454Z",
+      "status": "succeeded",
+      "runId": "2026-12-21T17-49-27-457Z",
+      "nothingToDo": false,
+      "ready": false,
+      "endedAt": "2026-12-21T17:50:33.329Z"
+    },
+    {
+      "n": 4,
+      "startedAt": "2026-12-21T18:30:33.330Z",
+      "status": "succeeded",
+      "runId": "2026-12-21T18-30-35-099Z",
+      "nothingToDo": false,
+      "ready": false,
+      "endedAt": "2026-12-21T18:31:21.515Z"
+    },
+    {
+      "n": 5,
+      "startedAt": "2026-12-21T19:11:21.521Z",
+      "status": "succeeded",
+      "runId": "2026-12-21T19-11-21-526Z",
+      "nothingToDo": false,
+      "ready": false,
+      "endedAt": "2026-12-21T19:12:17.923Z"
+    },
+    {
+      "n": 6,
+      "startedAt": "2026-12-21T19:52:17.935Z",
+      "status": "succeeded",
+      "runId": "2026-12-21T19-52-17-937Z",
+      "nothingToDo": false,
+      "ready": false,
+      "endedAt": "2026-12-21T19:53:23.873Z"
+    },
+    {
+      "n": 7,
+      "startedAt": "2026-12-21T20:33:23.886Z",
+      "status": "succeeded",
+      "runId": "2026-12-21T20-33-23-888Z",
+      "nothingToDo": false,
+      "ready": false,
+      "endedAt": "2026-12-21T20:34:11.270Z"
+    },
+    {
+      "n": 8,
+      "startedAt": "2026-12-21T21:14:11.271Z",
+      "status": "succeeded",
+      "runId": "2026-12-21T21-14-11-274Z",
+      "nothingToDo": false,
+      "ready": false,
+      "endedAt": "2026-12-21T21:15:18.255Z"
+    },
+    {
+      "n": 9,
+      "startedAt": "2026-12-21T21:55:18.266Z",
+      "status": "succeeded",
+      "runId": "2026-12-21T21-55-18-270Z",
+      "nothingToDo": true,
+      "ready": false,
+      "endedAt": "2026-12-21T21:55:46.267Z"
+    },
+    {
+      "n": 10,
+      "startedAt": "2026-12-21T22:35:46.277Z",
+      "status": "succeeded",
+      "runId": "2026-12-21T22-35-46-281Z",
+      "nothingToDo": true,
+      "ready": false,
+      "endedAt": "2026-12-21T22:36:15.298Z"
+    }
+  ],
+  "finishedAt": "2026-12-21T22:56:40.707Z",
+  "stopReason": "window ended"
+}
